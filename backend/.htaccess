@@ -1,0 +1,4 @@
+# Deny direct web access to environment files, secret keys, and internal caches
+<FilesMatch "(^\.env(\..*)?$|^\.gitignore$|\.(key|pem|crt|cert|log)$)">
+    Require all denied
+</FilesMatch>

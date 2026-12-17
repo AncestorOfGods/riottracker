@@ -1,0 +1,62 @@
+# Secrets, API keys & Environment variables
+.env
+.env.*
+.env.local
+!.env.example
+*.env
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+credentials.json
+service-account*.json
+config.local.php
+config.local.json
+
+# Dedicated api/ folder (keep folder & template/docs, NEVER commit real keys)
+api/*
+!api/.gitkeep
+!api/README.md
+!api/*.example.txt
+
+# Node & Frontend dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Editor & System files
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs and debug files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Scratch & Temporary dev files
+scratch/
+scratch_*
+temp_*
+parse.js
+patch.js
+*.dump
+*.tmp
+
+# Dynamic API Cache files
+backend/lol/cache/
+backend/lol/*.json
+backend/data/cache/

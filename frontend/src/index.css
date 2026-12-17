@@ -1,0 +1,869 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Cinzel:wght@700&family=Teko:wght@500;700&display=swap');
+
+:root {
+  --valorant-red: #ff4655;
+  --valorant-dark: #111111;
+  --lol-gold: #c8aa6e;
+  --lol-blue: #0a1428;
+  --lol-blue-light: #0ac8b9;
+  
+  --bg-color: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 20px rgba(255, 70, 85, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(255, 70, 85, 0.6); }
+  100% { box-shadow: 0 0 20px rgba(255, 70, 85, 0.2); }
+}
+
+@keyframes pulseGlowLol {
+  0% { box-shadow: 0 0 20px rgba(200, 170, 110, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(200, 170, 110, 0.6); }
+  100% { box-shadow: 0 0 20px rgba(200, 170, 110, 0.2); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Home Screen */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: radial-gradient(circle at center, #1a1a24 0%, #050505 100%);
+}
+
+.home-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 4rem;
+  animation: fadeIn 1s ease-out;
+}
+
+.cards-container {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* Game Cards */
+.game-card {
+  width: 340px;
+  height: 480px;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  transition: opacity 0.5s ease, transform 0.8s ease;
+  z-index: -1;
+}
+
+.game-card:hover {
+  transform: translateY(-15px) scale(1.02);
+}
+
+.game-card:hover::before {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+.game-card h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.game-card p {
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.game-card:hover p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Valorant Specific */
+.card-val {
+  border-bottom: 4px solid var(--valorant-red);
+}
+
+.card-val:hover {
+  box-shadow: 0 15px 35px rgba(255, 70, 85, 0.4);
+  border-color: var(--valorant-red);
+}
+
+.card-val::before {
+  background-color: #2b1d22;
+  background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 1)), url('https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png');
+  background-size: 150%;
+  background-position: center top;
+}
+
+.card-val h2 {
+  font-family: 'Teko', sans-serif;
+  color: var(--valorant-red);
+  letter-spacing: 2px;
+}
+
+/* LoL Specific */
+.card-lol {
+  border-bottom: 4px solid var(--lol-gold);
+}
+
+.card-lol:hover {
+  box-shadow: 0 15px 35px rgba(200, 170, 110, 0.4);
+  border-color: var(--lol-gold);
+}
+
+.card-lol::before {
+  background-image: linear-gradient(to bottom, rgba(10, 20, 40, 0.1), rgba(10, 20, 40, 0.9)), url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg');
+}
+
+.card-lol h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--lol-gold);
+}
+
+/* Module Views */
+.module-container {
+  min-height: 100vh;
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-out;
+  position: relative;
+}
+
+.val-theme {
+  background: radial-gradient(circle at top right, rgba(255,70,85,0.15) 0%, var(--valorant-dark) 60%);
+}
+
+.val-theme .header-title {
+  font-family: 'Teko', sans-serif;
+  color: var(--valorant-red);
+  font-size: 4rem;
+  text-transform: uppercase;
+}
+
+.lol-theme {
+  background: radial-gradient(circle at top right, rgba(10,200,185,0.15) 0%, var(--lol-blue) 60%);
+}
+
+.lol-theme .header-title {
+  font-family: 'Cinzel', serif;
+  color: var(--lol-gold);
+  font-size: 3rem;
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-5px);
+}
+
+.content-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: var(--glass-shadow);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.data-card {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  border-left: 4px solid #fff;
+}
+
+.val-theme .data-card { border-left-color: var(--valorant-red); }
+.lol-theme .data-card { border-left-color: var(--lol-gold); }
+
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-online {
+  background-color: #0ac8b9;
+  box-shadow: 0 0 10px #0ac8b9;
+}
+
+.status-offline {
+  background-color: #ff4655;
+  box-shadow: 0 0 10px #ff4655;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stat-item {
+  background: rgba(255,255,255,0.03);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.06);
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.val-theme .stat-value { color: var(--valorant-red); font-family: 'Teko', sans-serif;}
+.lol-theme .stat-value { color: var(--lol-gold); font-family: 'Cinzel', serif;}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Valorant Maps */
+.maps-section-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.maps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.map-card {
+  height: 420px;
+  border-radius: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background-size: cover;
+  background-position: center top;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+
+.map-card-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(17, 17, 17, 1) 0%, rgba(17, 17, 17, 0.1) 70%);
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+.map-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--valorant-red);
+  box-shadow: 0 10px 25px rgba(255, 70, 85, 0.3);
+}
+
+.map-card:hover .map-card-overlay {
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.95) 0%, rgba(17, 17, 17, 0.3) 80%);
+}
+
+.map-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.map-card h4 {
+  font-size: 2.5rem;
+  font-family: 'Teko', sans-serif;
+  color: var(--valorant-red);
+  margin-bottom: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.map-card .map-location {
+  display: block;
+  font-size: 0.9rem;
+  color: #fff;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.map-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.map-card:hover p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Agent Details View */
+.agent-details-container {
+  animation: fadeIn 0.5s ease-out;
+  padding: 1rem 0;
+}
+
+.agent-details-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  background: rgba(17, 17, 17, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.agent-details-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 2rem;
+}
+
+.agent-details-name {
+  font-family: 'Teko', sans-serif;
+  font-size: 5rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.agent-details-role {
+  color: var(--valorant-red);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.agent-details-desc {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+.agent-abilities-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.abilities-title {
+  font-family: 'Teko', sans-serif;
+  font-size: 3rem;
+  color: var(--text-primary);
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+}
+
+.abilities-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ability-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.ability-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 70, 85, 0.3);
+  transform: translateX(10px);
+}
+
+.ability-icon-wrapper {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ability-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+}
+
+.ability-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ability-name {
+  font-size: 1.5rem;
+  font-family: 'Teko', sans-serif;
+  color: var(--valorant-red);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ability-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Weapons Collection View */
+.weapons-section-container {
+  animation: fadeIn 0.5s ease-out;
+  padding-top: 1rem;
+}
+
+.weapons-header {
+  font-family: 'Teko', sans-serif;
+  font-size: 3.5rem;
+  color: var(--valorant-red);
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+}
+
+.weapon-categories {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.category-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.category-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.category-btn.active {
+  color: var(--valorant-red);
+}
+
+.category-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--valorant-red);
+}
+
+.weapons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.weapon-card {
+  background: rgba(17, 17, 17, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 250px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.weapon-card:hover {
+  border-color: var(--valorant-red);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 5px 15px rgba(255, 70, 85, 0.15);
+  transform: translateY(-5px);
+}
+
+.weapon-cost {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: 'Teko', sans-serif;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.weapon-image-wrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.weapon-image {
+  max-width: 90%;
+  max-height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+  transition: transform 0.4s ease;
+}
+
+.weapon-card:hover .weapon-image {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.weapon-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+}
+
+.weapon-info h4 {
+  font-family: 'Teko', sans-serif;
+  font-size: 2rem;
+  color: #fff;
+  letter-spacing: 1.5px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.weapon-info span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.weapon-stats {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  border-top: 1px solid var(--valorant-red);
+}
+
+.weapon-card:hover .weapon-stats {
+  transform: translateY(0);
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.stat-row span:first-child {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.stat-row span:last-child {
+  font-family: 'Teko', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+
+/* GAME MODULE CSS */
+.game-container {
+  animation: fadeIn 0.5s ease-out;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.game-arena {
+  display: flex;
+  position: relative;
+  gap: 2rem;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.game-card-half {
+  flex: 1;
+  height: 100%;
+  min-height: 400px;
+  background: rgba(17, 17, 17, 0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.correct-bg {
+  background: rgba(46, 204, 113, 0.2);
+  border-color: #2ecc71;
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+}
+
+.wrong-bg {
+  background: rgba(231, 76, 60, 0.2);
+  border-color: #e74c3c;
+  box-shadow: 0 0 30px rgba(231, 76, 60, 0.4);
+}
+
+.game-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  width: 100%;
+}
+
+.game-img {
+  width: 80%;
+  max-width: 250px;
+  max-height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  margin-bottom: 2rem;
+}
+
+.game-card-content h2 {
+  font-family: 'Teko', sans-serif;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 0 1rem;
+  line-height: 1.1;
+}
+
+.price {
+  font-family: 'Teko', sans-serif;
+  font-size: 3rem;
+  color: #f1c40f;
+  margin: 0;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.text-green { color: #2ecc71; }
+.text-red { color: #e74c3c; }
+
+.vs-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: var(--valorant-red);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Teko', sans-serif;
+  font-size: 2.5rem;
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  border: 4px solid #111;
+}
+
+.guess-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.guess-buttons button {
+  padding: 1rem 3rem;
+  font-family: 'Teko', sans-serif;
+  font-size: 2rem;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+
+.btn-higher {
+  background: transparent;
+  border: 2px solid #fff !important;
+}
+.btn-higher:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-5px);
+}
+
+.btn-lower {
+  background: transparent;
+  border: 2px solid var(--text-secondary) !important;
+  color: var(--text-secondary);
+}
+.btn-lower:hover {
+  background: var(--text-secondary);
+  color: #111;
+  transform: translateY(5px);
+}
+
+.game-over-container {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,3 @@
+# Istege bagli: Canli Valorant Tracker verisi icin bu dosyayi henrikdev_api_key.txt olarak kopyalayip anahtarinizi yapistirin
+# https://docs.henrikdev.xyz/
+your_henrikdev_api_key_here
